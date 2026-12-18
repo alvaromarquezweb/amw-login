@@ -1,0 +1,92 @@
+/**
+ * AMW Login: two-factor screen of Shield Security.
+ * Loaded on the login screen only when Shield is active (see amw_login_shield_active()).
+ * Uses the same palette variables as login.css.
+ */
+
+/* ── Two-factor screen from other plugins (Shield Security, wp-login layout) ──
+   Shield renders its own form inside the login page: a hint under the code
+   field, a link-style "send code" button, a status line and a cancel link.
+   These rules only restyle those pieces so they match the palette. */
+.login form.shield-2fa-wplogin .otp-description {
+    display: block;
+    margin-top: 8px;
+    color: var(--amw-text-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.login .shield-button-link {
+    -webkit-appearance: none;
+    appearance: none;
+    display: inline;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 2px;
+    box-shadow: none;
+    color: var(--amw-accent);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+}
+
+.login .shield-button-link:hover {
+    text-decoration: none;
+}
+
+.login .shield-button-link:focus-visible {
+    outline: 2px solid var(--amw-accent);
+    outline-offset: 2px;
+}
+
+.login .shield-button-link:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+.login .shield-login2fa-status {
+    display: block;
+    margin-top: 10px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--amw-text-muted);
+}
+
+.login .shield-login2fa-status--success {
+    color: #4cb782;
+    color: color-mix(in srgb, #3fae77 70%, var(--amw-text));
+}
+
+.login .shield-login2fa-status--error {
+    color: #e0675a;
+    color: color-mix(in srgb, var(--amw-error) 55%, var(--amw-text));
+}
+
+/* Cancel link above the verify button, and the "skip" checkbox row. */
+.login form.shield-2fa-wplogin p > a {
+    float: none !important;
+    display: inline-block !important;
+    margin: 6px 0 14px !important;
+    color: var(--amw-text-muted);
+    font-size: 12px;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.login form.shield-2fa-wplogin p > a:hover {
+    color: var(--amw-text);
+}
+
+.login form.shield-2fa-wplogin label[for="skip_mfa"] {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--amw-text-muted);
+    font-size: 12px;
+    text-transform: none;
+    letter-spacing: 0;
+}

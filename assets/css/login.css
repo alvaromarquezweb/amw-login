@@ -1,0 +1,620 @@
+/* ─────────────────────────────────────────
+   AMW Login: v1.0.0
+   alvaromarquezweb.com
+
+   FONTS: system-ui, no external load.
+   The browser uses the operating system font
+   (San Francisco on macOS/iOS, Segoe UI on Windows,
+   Roboto on Android/Chrome OS).
+
+   COLORS: every variable is injected from PHP
+   (amw_login_dynamic_styles). The :root values are
+   only a safety fallback.
+
+   Derived tones (focus, errors, background tint) are
+   computed with color-mix from --amw-text, so the
+   screen works the same with a light or dark palette.
+   Each rule ships a plain declaration first as a fallback
+   for browsers without color-mix support.
+───────────────────────────────────────── */
+
+/* ── Variables (fallback: overridden from PHP) ── */
+:root {
+    --amw-bg:           #0a0a0a;
+    --amw-surface:      #141414;
+    --amw-surface-alt:  #1c1c1c;
+    --amw-input-bg:     #1c1c1c;
+    --amw-border:       #2a2a2a;
+    --amw-text:         #fafafa;
+    --amw-text-muted:   #888888;
+    --amw-accent:       #fafafa;
+    --amw-accent-fg:    #0a0a0a;
+    --amw-error:        #c0392b;
+    --amw-radius:       8px;
+    /* Field and button radius: derived from the main one and capped at 10px,
+       so large radii do not turn the whole box into pills. */
+    --amw-radius-field: min(var(--amw-radius), 10px);
+    --amw-logo-width:   160px;
+    --amw-logo-height:  60px;
+    /* Form-column width used by the left/right two-column layout. */
+    --amw-col:          480px;
+    --amw-font:         system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* ── Base reset ── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* ── Page ── */
+html {
+    height: 100%;
+}
+
+body.login {
+    /* Grows with its content instead of a fixed height, so nothing overflows
+       out of reach. dvh follows the mobile browser bar; vh is the fallback. */
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    padding: 24px 0;
+    box-sizing: border-box;
+    /* Base background: solid colour, gradient, or (for an image) the panel
+       colour, all fed from PHP. Falls back to the palette page colour.
+       !important so it beats the core wp-login background. */
+    background: var(--amw-page-bg, var(--amw-bg)) !important;
+    font-family: var(--amw-font);
+    position: relative;
+    /* Login box and legal links stack as one centred column. */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* "safe": when the content is taller than the screen (keyboard open, landscape,
+       an error message) it starts at the top instead of being cut off above it.
+       Browsers without support keep the plain "center" above. */
+    justify-content: safe center;
+}
+
+/* ── Main container: a normal flex item, so the legal links can sit right below it ── */
+body.login #login {
+    position: static;
+    width: 340px;
+    max-width: calc(100vw - 32px);
+    padding: 0;
+    /* Core sets "margin: auto" on #login. Inside a flex column the auto vertical
+       margins swallow all free space and push the legal links to the bottom. */
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+body.login #login > * {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ── Logo ──
+   Image replacement using the "Phark" method: the text stays
+   in the accessibility tree (screen readers read the site name)
+   but is not visible. */
+.login h1 {
+    text-align: center;
+    margin: 0 0 8px;
+    padding: 0;
+    line-height: 0;
+}
+
+.login h1 a {
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    width: var(--amw-logo-width);
+    height: var(--amw-logo-height);
+    display: block;
+    margin: 0 auto;
+    outline-offset: 4px;
+    text-indent: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+/* Hide the "Log In" / page title WP prints outside #login */
+.login #login_header,
+.login .login-header,
+body.login > h1:first-of-type {
+    display: none !important;
+}
+
+/* ── Form box ── */
+#loginform,
+#lostpasswordform,
+#registerform,
+#resetpassform {
+    background: var(--amw-surface);
+    border: 1px solid var(--amw-border);
+    border-radius: var(--amw-radius);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+    box-shadow: var(--amw-shadow, 0 24px 64px rgba(0, 0, 0, 0.35));
+    padding: 32px 36px;
+    margin-top: 16px;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+/* ── Labels ── */
+.login label {
+    color: var(--amw-text-muted);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 4px;
+}
+
+/* ── Inputs ── */
+.login input[type="text"],
+.login input[type="password"],
+.login input[type="email"] {
+    background-color: var(--amw-input-bg) !important;
+    border: 1px solid var(--amw-border) !important;
+    border-radius: var(--amw-radius-field) !important;
+    color: var(--amw-text) !important;
+    font-family: var(--amw-font);
+    font-size: 14px;
+    padding: 10px 14px;
+    box-shadow: none !important;
+    transition: border-color 0.2s ease;
+    width: 100%;
+    box-sizing: border-box;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.login input[type="text"]:focus,
+.login input[type="password"]:focus,
+.login input[type="email"]:focus {
+    border-color: color-mix(in srgb, var(--amw-text) 40%, var(--amw-border)) !important;
+    border-color: var(--amw-focus, color-mix(in srgb, var(--amw-text) 40%, var(--amw-border))) !important;
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--amw-text) 8%, transparent) !important;
+    box-shadow: 0 0 0 3px var(--amw-focus-ring, color-mix(in srgb, var(--amw-text) 8%, transparent)) !important;
+}
+
+/* ── "Remember me" checkbox ── */
+.login .forgetmenot {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+}
+
+.login .forgetmenot label {
+    color: var(--amw-text-muted);
+    font-size: 12px;
+    letter-spacing: normal;
+    text-transform: none;
+    font-weight: 400;
+    margin-bottom: 0;
+}
+
+.login input[type="checkbox"] {
+    -webkit-appearance: checkbox;
+    appearance: checkbox;
+    accent-color: var(--amw-accent);
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+/* ── Primary button ── */
+.login .button-primary,
+.login #wp-submit {
+    background: var(--amw-accent) !important;
+    border: none !important;
+    border-radius: var(--amw-radius-field) !important;
+    color: var(--amw-accent-fg) !important;
+    font-family: var(--amw-font);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 11px 0;
+    width: 100%;
+    cursor: pointer;
+    box-shadow: none !important;
+    transition: opacity 0.2s ease, transform 0.1s ease;
+    display: block;
+}
+
+/* Hover lift only on devices with a real pointer: on touch screens the hover
+   state sticks after a tap and the button stays raised. */
+@media (hover: hover) {
+    .login .button-primary:hover,
+    .login #wp-submit:hover {
+        opacity: 0.88;
+        transform: translateY(-1px);
+    }
+}
+
+.login .button-primary:active,
+.login #wp-submit:active {
+    transform: translateY(0);
+}
+
+/* ── Nav links ── */
+.login #nav a,
+.login #backtoblog a {
+    color: var(--amw-text-muted);
+    font-size: 12px;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.login #nav a:hover,
+.login #backtoblog a:hover {
+    color: var(--amw-text);
+}
+
+.login #nav,
+.login #backtoblog {
+    text-align: center;
+    margin-top: 16px;
+}
+
+/* ── Keyboard focus visible ── */
+.login h1 a:focus-visible,
+.login #nav a:focus-visible,
+.login #backtoblog a:focus-visible,
+.login #wp-submit:focus-visible {
+    outline: 2px solid var(--amw-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+/* ── Error messages ── */
+.login #login_error {
+    background: var(--amw-surface-alt);
+    background: color-mix(in srgb, var(--amw-error) 12%, var(--amw-surface));
+    border-left: 3px solid var(--amw-error);
+    border-radius: var(--amw-radius-field);
+    color: var(--amw-error);
+    color: color-mix(in srgb, var(--amw-error) 55%, var(--amw-text));
+    font-size: 13px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+/* ── Success / notice messages ── */
+.login .message,
+.login .success {
+    background: var(--amw-surface-alt);
+    border-left: 3px solid var(--amw-text-muted);
+    border-left-color: color-mix(in srgb, var(--amw-text) 40%, var(--amw-border));
+    border-radius: var(--amw-radius-field);
+    color: var(--amw-text-muted);
+    font-size: 13px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+/* ── Password toggle (WP 5.8+) ── */
+.login .wp-pwd {
+    position: relative;
+}
+
+.login .wp-pwd button.button {
+    background: transparent;
+    border: none;
+    color: var(--amw-text-muted);
+    box-shadow: none;
+    padding: 0 4px;
+}
+
+.login .wp-pwd button.button:hover {
+    color: var(--amw-text);
+    background: transparent;
+    box-shadow: none;
+}
+
+.login .wp-pwd button .dashicons {
+    color: inherit;
+    fill: currentColor;
+}
+
+/* ── Reset password screen (link from the recovery email) ──
+   Display of .pw-weak and #pass-strength-result is toggled by core JS, so only
+   their look is set here, never "display". */
+.login .wp-pwd input[type="password"],
+.login .wp-pwd input[type="text"] {
+    padding-right: 44px; /* room for the show/hide button */
+}
+
+.login #pass-strength-result {
+    width: 100%;
+    margin: 8px 0 0;
+    padding: 6px 10px;
+    background: var(--amw-surface-alt);
+    border: 1px solid var(--amw-border);
+    border-left: 3px solid var(--amw-text-muted);
+    border-radius: var(--amw-radius-field);
+    color: var(--amw-text);
+    font-family: var(--amw-font);
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    opacity: 1;
+    box-sizing: border-box;
+}
+.login #pass-strength-result.short,
+.login #pass-strength-result.bad    { border-left-color: #d63638; }
+.login #pass-strength-result.good   { border-left-color: #dba617; }
+.login #pass-strength-result.strong { border-left-color: #00a32a; }
+
+.login .pw-weak {
+    margin: 10px 0 0;
+}
+.login .pw-weak label {
+    display: inline;
+    color: var(--amw-text-muted);
+    font-size: 12px;
+    letter-spacing: normal;
+    text-transform: none;
+    font-weight: 400;
+    margin-left: 6px;
+}
+
+.login .user-pass2-wrap {
+    margin-top: 16px;
+}
+
+.login .indicator-hint {
+    color: var(--amw-text-muted);
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 12px 0 20px;
+}
+
+/* "Generate password" + "Save password", stacked full width. */
+.login .reset-pass-submit {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.login .reset-pass-submit .button {
+    float: none;
+    margin: 0;
+}
+.login .wp-generate-pw {
+    width: 100%;
+    padding: 10px 0 !important;
+    background: transparent !important;
+    border: 1px solid var(--amw-border) !important;
+    border-radius: var(--amw-radius-field) !important;
+    color: var(--amw-text) !important;
+    font-family: var(--amw-font);
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: none !important;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+@media (hover: hover) {
+    .login .wp-generate-pw:hover {
+        border-color: var(--amw-text-muted) !important;
+    }
+}
+.login .wp-generate-pw:focus-visible {
+    outline: 2px solid var(--amw-accent);
+    outline-offset: 3px;
+}
+
+/* ── Optional heading above the form ── */
+.login .amw-heading {
+    text-align: center;
+    color: var(--amw-text);
+    font-family: var(--amw-font);
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 16px;
+    padding: 0;
+}
+
+/* ── Legal links ──
+   login_footer prints the <p> OUTSIDE #login. It is a flex item after the box,
+   so it sits directly below it. */
+.amw-legal-links {
+    width: 340px;
+    max-width: calc(100vw - 32px);
+    margin: var(--amw-legal-gap, 16px) 0 0;
+    /* Flex row that wraps between links (never inside one) on narrow screens. */
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    column-gap: 8px;
+    row-gap: 4px;
+    font-family: var(--amw-font);
+    font-size: var(--amw-legal-size, 12px);
+    line-height: 1.5;
+    color: var(--amw-legal-color, var(--amw-text-muted));
+}
+.amw-legal-links a {
+    color: inherit;
+    white-space: nowrap;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: color 0.2s, text-decoration-color 0.2s;
+}
+.amw-legal-links a:hover {
+    color: var(--amw-text);
+    text-decoration-color: currentColor;
+}
+.amw-legal-sep {
+    opacity: 0.6;
+    user-select: none;
+}
+.amw-legal-links a:focus-visible {
+    outline: 2px solid var(--amw-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+/* ── Hidden nav links (toggled by body classes set in PHP) ── */
+body.login.amw-hide-backtoblog #backtoblog { display: none !important; }
+body.login.amw-hide-forgotpw #nav { display: none !important; }
+
+/* ── Background layers: position, side panel and image ──
+   Structure is static and lives here; PHP only feeds the CSS variables and the
+   body classes (amw-pos-*, amw-has-panel, amw-has-image). */
+
+/* Side panel (left/right): opaque strip behind the form. */
+body.login.amw-has-panel::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    z-index: -1;
+    background: var(--amw-panel);
+}
+body.login.amw-pos-left.amw-has-panel::after  { left: 0; width: var(--amw-col); }
+body.login.amw-pos-right.amw-has-panel::after { right: 0; left: auto; width: var(--amw-col); }
+
+/* Form and legal links horizontal position: centred in the free area beside the panel. */
+body.login.amw-pos-left { align-items: flex-start; }
+body.login.amw-pos-right { align-items: flex-end; }
+body.login.amw-pos-left #login,
+body.login.amw-pos-left .amw-legal-links  { margin-left: calc((var(--amw-col) - 340px) / 2); }
+body.login.amw-pos-right #login,
+body.login.amw-pos-right .amw-legal-links { margin-right: calc((var(--amw-col) - 340px) / 2); }
+
+/* Image background: opposite side in left/right, full in center. */
+body.login.amw-has-image::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    z-index: -2;
+    /* Overlay over the image. Falls back to no tint if the variable is absent. */
+    background: var(--amw-overlay, linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0))), var(--amw-bg-image);
+    background-size: cover;
+    background-position: center;
+    filter: blur(var(--amw-blur, 0px));
+    /* Slight oversize so the blur does not leave a halo at the edges. */
+    transform: scale(1.06);
+}
+/* Overlay set to None: paint the image only, no overlay layer at all. */
+body.login.amw-has-image.amw-ov-none::before {
+    background: var(--amw-bg-image);
+}
+body.login.amw-pos-left.amw-has-image::before   { left: var(--amw-col); right: 0; }
+body.login.amw-pos-right.amw-has-image::before  { left: 0; right: var(--amw-col); }
+body.login.amw-pos-center.amw-has-image::before { left: 0; right: 0; }
+
+/* Mobile: single column, no panel; image (if any) full width. */
+@media (max-width: 782px) {
+    body.login.amw-has-image::before { left: 0 !important; right: 0 !important; }
+    body.login.amw-has-panel::after  { display: none !important; }
+    body.login #login,
+    body.login .amw-legal-links { margin-left: auto !important; margin-right: auto !important; }
+
+    /* Smaller image file on mobile when PHP provides one (falls back to the full one). */
+    body.login.amw-has-image::before {
+        background-image: var(--amw-overlay, linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0))), var(--amw-bg-image-sm, var(--amw-bg-image));
+    }
+    body.login.amw-has-image.amw-ov-none::before {
+        background-image: var(--amw-bg-image-sm, var(--amw-bg-image));
+    }
+
+    /* iOS Safari zooms into any field under 16px when it gets focus. */
+    .login input[type="text"],
+    .login input[type="password"],
+    .login input[type="email"] {
+        font-size: 16px;
+    }
+}
+
+/* Narrow screens: the links may wrap, which would leave a separator dangling at the
+   end of a line. Hide the separators and space the links a bit more instead. */
+@media (max-width: 480px) {
+    .amw-legal-sep { display: none; }
+    .amw-legal-links { column-gap: 16px; }
+}
+
+/* ── Touch screens: bigger tap areas (about 44px) without changing the look ── */
+@media (pointer: coarse) {
+    .login .forgetmenot label {
+        padding: 12px 12px 12px 0;
+        margin: -12px 0;
+    }
+    .login input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+    }
+    .login .wp-pwd button.button {
+        min-width: 44px;
+        min-height: 44px;
+    }
+    .amw-legal-links {
+        row-gap: 0;
+    }
+    .amw-legal-links a {
+        padding: 12px 4px;
+        margin: -8px 0;
+    }
+}
+
+/* ── Links inside notices and errors (for example "Go to the dashboard") ── */
+.login .message a,
+.login .success a,
+.login #login_error a {
+    color: var(--amw-accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.login .message a:hover,
+.login .success a:hover,
+.login #login_error a:hover {
+    text-decoration: none;
+}
+
+/* ── Responsive ── */
+@media (max-width: 360px) {
+    #loginform,
+    #lostpasswordform,
+    #registerform,
+    #resetpassform {
+        padding: 24px 20px;
+    }
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+    .login .button-primary,
+    .login #wp-submit,
+    .login #nav a,
+    .login #backtoblog a,
+    .amw-legal-links a,
+    .login input[type="text"],
+    .login input[type="password"],
+    .login input[type="email"] {
+        transition: none;
+    }
+
+    .login .button-primary:hover,
+    .login #wp-submit:hover {
+        transform: none !important;
+    }
+}

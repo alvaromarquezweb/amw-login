@@ -1,0 +1,456 @@
+# Translation template for AMW Login.
+# Copyright (C) Álvaro Márquez Díaz
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: AMW Login 1.0.0\n"
+"Report-Msgid-Bugs-To: https://alvaromarquezweb.com\n"
+"POT-Creation-Date: 2026-10-25 12:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: amw-login\n"
+
+msgid "The credentials you entered are not correct."
+msgstr ""
+
+msgid "User"
+msgstr ""
+
+msgid "Legal notice"
+msgstr ""
+
+msgid "Privacy policy"
+msgstr ""
+
+msgid "Cookie policy"
+msgstr ""
+
+msgid "Page background"
+msgstr ""
+
+msgid "Form background"
+msgstr ""
+
+msgid "Notices and messages background"
+msgstr ""
+
+msgid "Fields background"
+msgstr ""
+
+msgid "Border color"
+msgstr ""
+
+msgid "Primary text"
+msgstr ""
+
+msgid "Secondary text / labels"
+msgstr ""
+
+msgid "Button (background)"
+msgstr ""
+
+msgid "Button (text)"
+msgstr ""
+
+msgid "Dark"
+msgstr ""
+
+msgid "Light"
+msgstr ""
+
+msgid "Slate"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "AMW Login"
+msgstr ""
+
+msgid "Select logo"
+msgstr ""
+
+msgid "Use this logo"
+msgstr ""
+
+msgid "Change logo"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "Select background image"
+msgstr ""
+
+msgid "Use this image"
+msgstr ""
+
+msgid "Select image"
+msgstr ""
+
+msgid "Change image"
+msgstr ""
+
+msgid "Settings sections"
+msgstr ""
+
+msgid "Design"
+msgstr ""
+
+msgid "Background"
+msgstr ""
+
+msgid "Content"
+msgstr ""
+
+msgid "Logo"
+msgstr ""
+
+msgid "Login logo"
+msgstr ""
+
+msgid "If you do not select a logo, the Customizer logo (Site Identity) is used. If there is none either, the plugin fallback logo is shown."
+msgstr ""
+
+msgid "Logo link"
+msgstr ""
+
+msgid "Where the logo links to. Leave empty to use the site home."
+msgstr ""
+
+msgid "Color palette"
+msgstr ""
+
+msgid "Presets:"
+msgstr ""
+
+msgid "Fills the colors below. Remember to save."
+msgstr ""
+
+msgid "Login box"
+msgstr ""
+
+msgid "Shadow"
+msgstr ""
+
+msgid "Shadow amount"
+msgstr ""
+
+msgid "Shadow color"
+msgstr ""
+
+msgid "Selected field color"
+msgstr ""
+
+msgid "Border and glow color of the focused input."
+msgstr ""
+
+msgid "Interface options"
+msgstr ""
+
+msgid "Corner radius"
+msgstr ""
+
+msgid "From 0 (square corners) to 24. Fields and the button use a slightly smaller radius so the box stays balanced."
+msgstr ""
+
+msgid "Hide \"Go to [site]\""
+msgstr ""
+
+msgid "Hide \"Lost your password?\""
+msgstr ""
+
+msgid "Only hides the link on the login screen. Password recovery still works via direct URL."
+msgstr ""
+
+msgid "Form position"
+msgstr ""
+
+msgid "Position"
+msgstr ""
+
+msgid "Left"
+msgstr ""
+
+msgid "Center"
+msgstr ""
+
+msgid "Right"
+msgstr ""
+
+msgid "Where the login sits. In left and right, an image (if set) shows on the opposite side and a solid panel sits behind the form. Center has no panel. On mobile the form is always centered."
+msgstr ""
+
+msgid "Type"
+msgstr ""
+
+msgid "Solid color"
+msgstr ""
+
+msgid "Gradient"
+msgstr ""
+
+msgid "Image"
+msgstr ""
+
+msgid "Color / start"
+msgstr ""
+
+msgid "Gradient end & angle"
+msgstr ""
+
+msgid "End"
+msgstr ""
+
+msgid "Angle"
+msgstr ""
+
+msgid "Use a light image: the login screen is not cached and loads fully on every visit."
+msgstr ""
+
+msgid "Image blur"
+msgstr ""
+
+msgid "From 0 (no blur) to 20. Combined with the overlay it gives a frosted-glass effect and improves legibility over busy photos."
+msgstr ""
+
+msgid "Overlay"
+msgstr ""
+
+msgid "None"
+msgstr ""
+
+msgid "Overlay opacity"
+msgstr ""
+
+msgid "End opacity"
+msgstr ""
+
+msgid "Opacity at the end of the gradient. Lower it to fade the overlay to transparent."
+msgstr ""
+
+msgid "Panel behind the login"
+msgstr ""
+
+msgid "Color"
+msgstr ""
+
+msgid "Solid color behind the form. Shown only in the left and right positions."
+msgstr ""
+
+msgid "Heading text"
+msgstr ""
+
+msgid "Text above the form"
+msgstr ""
+
+msgid "e.g. Welcome to Client Name"
+msgstr ""
+
+msgid "Optional. Shown between the logo and the form. Leave empty to hide it."
+msgstr ""
+
+msgid "Extra CSS"
+msgstr ""
+
+msgid "Custom CSS for the login"
+msgstr ""
+
+msgid "Injected only on the login screen, after the plugin styles. For per-site tweaks without editing files."
+msgstr ""
+
+msgid "Legal links in the login footer"
+msgstr ""
+
+msgid "Show legal links"
+msgstr ""
+
+msgid "Link text · Page URL"
+msgstr ""
+
+msgid "Copy"
+msgstr ""
+
+msgid "Retro Space"
+msgstr ""
+
+msgid "Separator"
+msgstr ""
+
+msgid "Text size"
+msgstr ""
+
+msgid "Use a custom color"
+msgstr ""
+
+msgid "When unchecked, the links use the secondary text color of the palette."
+msgstr ""
+
+msgid "Distance from the box"
+msgstr ""
+
+msgid "Open in a new tab"
+msgstr ""
+
+msgid "Open the legal pages in a new tab"
+msgstr ""
+
+msgid "Preview"
+msgstr ""
+
+msgid "Login screen preview"
+msgstr ""
+
+msgid "Screen size"
+msgstr ""
+
+msgid "Desktop"
+msgstr ""
+
+msgid "Mobile"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "The preview could not be loaded. Reload this page and try again."
+msgstr ""
+
+msgid "Password"
+msgstr ""
+
+msgid "Remember me"
+msgstr ""
+
+msgid "Log in"
+msgstr ""
+
+msgid "Forgot your password?"
+msgstr ""
+
+msgid "You are already logged in."
+msgstr ""
+
+msgid "Continue"
+msgstr ""
+
+msgid "Log out"
+msgstr ""
+
+msgid "Shortcode"
+msgstr ""
+
+msgid "Login form shortcode"
+msgstr ""
+
+msgid "Place a login form on any page, post or widget with [amw_login]. It uses the palette of this plugin and signs in through the WordPress login, so two-factor and security plugins keep working."
+msgstr ""
+
+msgid "Basic use"
+msgstr ""
+
+msgid "Paste it in a page, a post or a Shortcode block. Visitors see the form and logged-in users see a short message."
+msgstr ""
+
+msgid "Options"
+msgstr ""
+
+msgid "Option"
+msgstr ""
+
+msgid "Values"
+msgstr ""
+
+msgid "Default"
+msgstr ""
+
+msgid "What it does"
+msgstr ""
+
+msgid "a path such as"
+msgstr ""
+
+msgid "or an address of this site"
+msgstr ""
+
+msgid "The current page"
+msgstr ""
+
+msgid "Where the user lands after logging in."
+msgstr ""
+
+msgid "Shows or hides the \"Remember me\" checkbox."
+msgstr ""
+
+msgid "Shows or hides the \"Forgot your password?\" link."
+msgstr ""
+
+msgid "Any text"
+msgstr ""
+
+msgid "Text of the submit button."
+msgstr ""
+
+msgid "What logged-in users see: a short message with Continue and Log out links, or nothing."
+msgstr ""
+
+msgid "Examples"
+msgstr ""
+
+msgid "After logging in, the user goes to the WordPress dashboard."
+msgstr ""
+
+msgid "After logging in, the user goes to a page of this site. Start the path with a slash."
+msgstr ""
+
+msgid "Custom button text and no \"Remember me\" checkbox."
+msgstr ""
+
+msgid "Logged-in users see nothing, handy for a header or a sidebar."
+msgstr ""
+
+msgid "Good to know"
+msgstr ""
+
+msgid "A redirect_to value in the page address wins over the redirect option, so a link like /login/?redirect_to=/bookings/ keeps working."
+msgstr ""
+
+msgid "Only addresses of this site are accepted. An external address is ignored and the current page is used instead."
+msgstr ""
+
+msgid "A wrong password brings the user back to the same page with an error message."
+msgstr ""
+
+msgid "If the account uses two-factor authentication, the second step appears on the WordPress login screen."
+msgstr ""
+
+msgid "Colours and corner radius follow the palette set in this plugin."
+msgstr ""
+
+msgid "Copied"
+msgstr ""
+
+msgid "Enable shortcode"
+msgstr ""
+
+msgid "Allow the [amw_login] shortcode on this site"
+msgstr ""
+
+msgid "When off, the shortcode prints nothing and its styles are not loaded. The guide below stays available."
+msgstr ""
+
+msgid "The shortcode is off. Pages that use it will show nothing until you turn it on and save."
+msgstr ""
+
+msgid "The login could not be completed. Try again in a few minutes."
+msgstr ""
+
+msgid "The logo and the background image are not included: choose them again on each site."
+msgstr ""
+
+msgid "AMW Login needs AMW Core 1.0.0 or later, installed and active."
+msgstr ""
+
+msgid "Customises the WordPress login screen."
+msgstr ""
