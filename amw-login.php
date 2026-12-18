@@ -3,7 +3,7 @@
  * Plugin Name: AMW Login
  * Plugin URI:  https://alvaromarquezweb.com
  * Description: Customises the WordPress login screen.
- * Version:     1.0.0
+ * Version:     1.0.1
  * Update URI:  https://github.com/alvaromarquezweb/amw-login
  * Author:      Álvaro Márquez Díaz
  * Author URI:  https://alvaromarquezweb.com
